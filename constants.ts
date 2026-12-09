@@ -8,13 +8,12 @@ export const ACHIEVEMENTS: Achievement[] = [
     date: 'FEBRUARY 2026',
     category: 'SPACE TECH',
     images: [
-      '20260211_152604.jpg',
-      'DSC04315.JPG',
-      'DSC04315.jpg',
-      'cansat1.jpg',
-      'launch.jpg'
-    ],
-    video: 'suparco.mp4'
+      '/20260211_152604.jpg',
+      '/DSC04315.JPG',
+      '/DSC04342.JPG',
+      '/cansat1.jpg',
+      '/launch.jpg'
+    ]
   },
   {
     id: 'unifolio-poster',
@@ -36,8 +35,8 @@ export const ACHIEVEMENTS: Achievement[] = [
     date: '23 DECEMBER 2025',
     category: 'HARDWARE',
     images: [
-      'tracer&n.jpg',
-      'trace2.jpg'
+      '/tracer-n.jpg',
+      '/trace2.jpg'
     ],
     video: '/ttt.mp4'
   },
@@ -52,7 +51,7 @@ export const ACHIEVEMENTS: Achievement[] = [
       '/ta1.jpg',
       '/tAED.jpg',
     ],
-    video: 't5.mp4'
+    video: '/t5.mp4'
   },
   {
     id: 'filmfest-2025',
@@ -93,7 +92,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     category: 'DISCIPLINE',
     images: [
       '/saylani.jpg',
-      '/certificatee.png'
+      '/certificatee.jpg'
     ]
   },
   {
@@ -116,7 +115,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     date: '4–5 OCTOBER 2025',
     category: 'ENGINEERING',
     images: [
-      '/nsacert.png',
+      '/nsacert.jpg',
       '/nSa.jpg',
     ]
   },
@@ -150,7 +149,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     date: '23-24 May 2025',
     category: 'ENDURANCE',
     images: [
-      '/cert.png'
+      '/cert.jpg'
     ],
     video: '/hack.mp4'
   },
@@ -184,13 +183,77 @@ export const ACHIEVEMENTS: Achievement[] = [
     date: '12 OCTOBER 2024',
     category: 'DIPLOMACY',
     images: [
-      'munnn.webp'
+      '/munnn.webp'
     ],
-    video: 'mun2.mp4'
+    video: '/mun2.mp4'
   }
 ];
 
 export const WEBSITES: Website[] = [
+  {
+    id: 'medivox-ai',
+    name: 'MediVox AI',
+    highlight: '97% of dangerous interactions caught',
+    description: 'A pharmacist in your pocket, built for Pakistan. Ask about your medicines out loud in Urdu or English and Noor, a real-time voice pharmacist on Gemini Live, answers in about a second. Brand names are resolved to ingredients, every pair is graded Mild, Moderate or Severe, and each claim quotes the official FDA label, verified word for word on the server. An on-device interaction engine checks 98 medicines, foods and herbs in about 0.3 ms and shows the organs at risk on a 3D anatomy model. Benchmarked on 42 reference cases (BNF, Stockley’s, CredibleMeds): 97% sensitivity, Cohen’s κ = 0.85, backed by 172 automated tests.',
+    url: 'https://medivox-ai-nine.vercel.app/',
+    repo: 'https://github.com/nabil-anis/medivox-ai',
+    image: '/projects/medivox.webp',
+    embeddable: false,
+    techStack: ['AI', 'Next.js', 'Gemini Live', 'Three.js', 'Healthcare']
+  },
+  {
+    id: 'riskbyte',
+    name: 'Riskbyte',
+    highlight: 'Agentic Security Operations Center',
+    description: 'A mini Security Operations Center with an AI analyst in the loop. Telemetry is ingested and normalised, Sigma-style rules detect threats, alerts are correlated into cases and enriched with threat intelligence, and an AI agent (Gemini, or a local LLM through Ollama) triages each one with redacted evidence. Every containment action waits for human approval and is written to a SHA-256 hash-chained audit ledger that exposes tampering. Ships as a browser demo with 11 attack simulations and as a self-hosted Python agent with Docker, signed licences and 32 tests.',
+    url: 'https://riskbyte-soc.vercel.app/',
+    repo: 'https://github.com/nabil-anis/riskbyte',
+    techStack: ['AI', 'Cybersecurity', 'Python', 'React', 'LLM Agents']
+  },
+  {
+    id: 'tableflow',
+    name: 'TableFlow',
+    highlight: 'Multi-tenant SaaS',
+    description: 'White-label QR dining for restaurants and cafés. Guests scan the code on their table, order together from their own phones, track their order, call a waiter, split the bill and pay with Cash, Card, Raast, JazzCash or Easypaisa. Staff run the floor from a tablet, the kitchen works from a live ticket display, and owners manage the menu, tables, branding and sales. One deployment serves many restaurants, each fully isolated, on Postgres with 125 API checks and an installable, offline-ready menu.',
+    url: 'https://tableflow-roan.vercel.app/',
+    embeddable: false,
+    techStack: ['React', 'PostgreSQL', 'Drizzle', 'PWA', 'SaaS']
+  },
+  {
+    id: 'taeed-ai',
+    name: 'Ta’eed',
+    highlight: '2nd Position · AI Symposium Sindh',
+    description: 'A bilingual AI health companion in English and Urdu, built with a pharmacist for low-literacy users in Pakistan. It explains blood pressure and heart rate readings, reads photographed lab reports and flags anything out of range, compares medicines with cheaper equivalents that share the same active ingredient, screens symptoms by urgency, and offers a real-time voice assistant on Gemini Live. Full right-to-left Urdu layout, light and dark mode, and a ⌘K command palette.',
+    url: 'https://taeeed.vercel.app/',
+    techStack: ['AI', 'React', 'Gemini', 'Healthcare', 'Urdu']
+  },
+  {
+    id: 'psl-sign-recognition',
+    name: 'PSL Sign Recognition',
+    highlight: '85.5% accuracy on unseen signers',
+    description: 'A machine learning study on recognising ten Urdu letters of Pakistan Sign Language: Google Teachable Machine against a fine-tuned MobileNetV2, tested on people neither model had seen during training. Both models were converted to TensorFlow.js, verified to match the Python predictions on all 124 test images, and run live in the browser on the visitor’s own device. Works fully offline once loaded.',
+    url: 'https://psl-sign-recognition.vercel.app/',
+    repo: 'https://github.com/nabil-anis/psl-sign-recognition',
+    techStack: ['Machine Learning', 'TensorFlow.js', 'MobileNetV2', 'Computer Vision']
+  },
+  {
+    id: 'dosely',
+    name: 'Dosely',
+    highlight: 'CS × Pharmacy · Salim Habib University',
+    description: 'A medicine timer for iPhone, Android and desktop. Photograph or type a prescription and Dosely reads it on the device with OCR, so the photo is never uploaded. Its parser understands how prescriptions are written in Pakistan, from 1+0+1 and BD/TDS to “khane ke baad”. It counts down to every dose with a 3D capsule timer, reminds you to eat first, sends push reminders even when the app is closed, and adds every dose to Apple, Google or Outlook calendars.',
+    url: 'https://dosely-psi.vercel.app/',
+    image: '/projects/dosely.webp',
+    techStack: ['PWA', 'OCR', 'Web Push', 'Healthcare']
+  },
+  {
+    id: 'compiler-optimization-lab',
+    name: 'Compiler Optimization Lab',
+    highlight: 'Compiler Construction Research',
+    description: 'An AI-guided compiler experiment. Instead of running 120+ LLVM passes blindly at -O2, an AI model reads the program’s LLVM IR, diagnoses the real bottlenecks and picks 5 to 7 passes from a safe allowlist. A side-by-side race against Clang -O2 on matrix multiply, N-body, FFT, sieve and quicksort shows 35–50% less optimisation time, with both binaries run and hash-compared to prove identical output.',
+    url: 'https://optimize-ai-liart.vercel.app/',
+    repo: 'https://github.com/nabil-anis/optimize-ai',
+    techStack: ['AI', 'LLVM', 'Clang', 'Compilers', 'React']
+  },
   {
     id: 'heart-grade',
     name: 'HeartGrade',
@@ -206,6 +269,22 @@ export const WEBSITES: Website[] = [
     techStack: ['Next.js', 'AI Analytics', 'Academic Portfolio', 'Merit-System']
   },
   {
+    id: 'metricbench',
+    name: 'MetricBench',
+    description: 'An interactive machine learning workbench for k-nearest neighbours. Upload your own dataset or plot points by hand, then compare 12+ distance formulas, including Euclidean, Manhattan, Minkowski, Chebyshev, Cosine and Canberra, across k = 3, 5 and 7 to see which combination is most accurate and why.',
+    url: 'https://distance-match.vercel.app/',
+    repo: 'https://github.com/nabil-anis/Distance-Match',
+    techStack: ['Machine Learning', 'KNN', 'Data Viz', 'React']
+  },
+  {
+    id: 'securepass',
+    name: 'SecurePass',
+    description: 'A password security command centre. It measures password entropy, estimates how long an attacker would need to crack it, and visualises five coordinated defence agents responding to threats in real time around a 3D defence core.',
+    url: 'https://securepass-murex-zeta.vercel.app/',
+    repo: 'https://github.com/nabil-anis/Securepass',
+    techStack: ['Cybersecurity', 'React', 'Data Viz']
+  },
+  {
     id: 'job-g',
     name: 'JobG',
     description: 'A precision proposal engine built to solve the exhaustion of manual bidding. It features locked system instructions and a trained example library for consistent, high-leverage proposal generation.',
@@ -218,13 +297,6 @@ export const WEBSITES: Website[] = [
     description: 'An automated SEO-driven content generator for corporates and business owners. It abstracts the complexity of keyword research and copywriting, transforming simple business inputs into high-ranking blog infrastructure for automation.',
     url: 'https://content-engine-by-nbl.vercel.app/',
     techStack: ['AI', 'SEO', 'Automation', 'Content']
-  },
-  {
-    id: 'taeed-ai',
-    name: 'TAEED AI',
-    description: 'AI-powered healthcare support system designed to improve medication safety, especially for elderly and low-literacy users in developing countries.',
-    url: 'https://taeeed.vercel.app/',
-    techStack: ['AI', 'React', 'Healthcare']
   },
   {
     id: 'ask-shu',

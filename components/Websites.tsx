@@ -104,6 +104,11 @@ const WebsiteCard: React.FC<{ site: typeof WEBSITES[0] }> = ({ site }) => {
                 ID: {site.id.toUpperCase()}
               </span>
             </div>
+            {site.highlight && (
+              <div className="inline-block px-3 py-1.5 rounded-full bg-apple-blue/5 border border-apple-blue/15 text-apple-blue text-[9px] md:text-[10px] font-black uppercase tracking-[0.25em]">
+                {site.highlight}
+              </div>
+            )}
             <h3 className="text-3xl md:text-5xl font-bold text-black dark:text-white tracking-tighter">
               {site.name}
             </h3>
@@ -150,6 +155,19 @@ const WebsiteCard: React.FC<{ site: typeof WEBSITES[0] }> = ({ site }) => {
               </div>
               <span className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 group-hover/link:text-apple-blue transition-colors">Launch Independent Instance</span>
             </a>
+            {site.repo && (
+              <a
+                href={site.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 flex items-center gap-4 group/repo"
+              >
+                <div className="w-12 h-12 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center group-hover/repo:bg-black dark:group-hover/repo:bg-white transition-all duration-500">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-black dark:text-white group-hover/repo:text-white dark:group-hover/repo:text-black"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                </div>
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 group-hover/repo:text-black dark:group-hover/repo:text-white transition-colors">View Source</span>
+              </a>
+            )}
           </div>
         </div>
 
@@ -198,7 +216,28 @@ const WebsiteCard: React.FC<{ site: typeof WEBSITES[0] }> = ({ site }) => {
                   />
                 )}
 
-                {!isActive ? (
+                {site.embeddable === false ? (
+                  <a
+                    href={site.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="absolute inset-0 z-20 flex flex-col items-center justify-center group/overlay"
+                  >
+                    {site.image && (
+                      <img
+                        src={site.image}
+                        alt={site.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover/overlay:scale-105"
+                      />
+                    )}
+                    <div className="relative z-20 text-center px-8 py-6 rounded-full backdrop-blur-md bg-white/70 dark:bg-black/60 border border-black/5 dark:border-white/10 shadow-xl">
+                      <h4 className="text-[9px] md:text-xs font-black uppercase tracking-[0.4em] text-gray-500 group-hover/overlay:text-apple-blue transition-colors">Open Live Site</h4>
+                      <p className="mt-1 text-[7px] md:text-[10px] font-medium text-gray-500 opacity-70 italic">Opens in a new tab: this app blocks embedding for security</p>
+                    </div>
+                  </a>
+                ) : !isActive ? (
                   <div 
                     onClick={() => setIsActive(true)}
                     className="absolute inset-0 z-20 flex flex-col items-center justify-center cursor-pointer group/overlay transition-all duration-700 bg-black/[0.02] dark:bg-white/[0.01]"

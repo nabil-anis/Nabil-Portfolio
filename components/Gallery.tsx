@@ -1,8 +1,72 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ACHIEVEMENTS } from '../constants';
 import { Achievement } from '../types';
+import { assetPath, thumbFor, posterFor, previewFor } from '../media';
+
+// Card video: shows the poster straight away, and only downloads and plays the
+// short preview loop while the card is on screen.
+const LazyVideo: React.FC<{ src: string; className?: string }> = ({ src, className }) => {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [inView, setInView] = useState(false);
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: '200px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (inView) {
+      setStarted(true);
+      el.play().catch(() => {});
+    } else {
+      el.pause();
+    }
+  }, [inView]);
+
+  return (
+    <video
+      ref={ref}
+      src={started || inView ? previewFor(src) : undefined}
+      autoPlay={inView}
+      poster={posterFor(src)}
+      muted
+      loop
+      playsInline
+      preload="none"
+      className={className}
+    />
+  );
+};
+
+// Card image: small WebP thumbnail, lazily loaded, falling back to the original.
+const Thumb: React.FC<{ src: string; alt: string; eager?: boolean; className?: string }> = ({ src, alt, eager, className }) => (
+  <img
+    src={thumbFor(src)}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchPriority={eager ? 'high' : 'auto'}
+    onError={(e) => {
+      const img = e.currentTarget;
+      if (!img.dataset.fallback) {
+        img.dataset.fallback = '1';
+        img.src = assetPath(src);
+      }
+    }}
+    className={className}
+  />
+);
 
 export const Gallery: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Achievement | null>(null);
@@ -22,9 +86,9 @@ export const Gallery: React.FC = () => {
 
   const getMediaList = (project: Achievement) => {
     const list: { type: 'image' | 'video'; src: string }[] = [];
-    if (project.video) list.push({ type: 'video', src: project.video });
+    if (project.video) list.push({ type: 'video', src: assetPath(project.video) });
     if (project.images) {
-      project.images.forEach(img => list.push({ type: 'image', src: img }));
+      project.images.forEach(img => list.push({ type: 'image', src: assetPath(img) }));
     }
     return list;
   };
@@ -75,7 +139,7 @@ export const Gallery: React.FC = () => {
         </motion.div>
 
         <div className="space-y-40 md:space-y-96">
-          {ACHIEVEMENTS.map((item) => (
+          {ACHIEVEMENTS.map((item, index) => (
             <motion.div
               key={item.id}
               initial={{ opacity: 0, y: 40 }}
@@ -120,19 +184,16 @@ export const Gallery: React.FC = () => {
 
                   {/* Prioritize Video as background thumbnail */}
                   {item.video ? (
-                    <video
+                    <LazyVideo
                       src={item.video}
-                      muted
-                      autoPlay
-                      loop
-                      playsInline
                       className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                     />
                   ) : item.images && item.images.length > 0 ? (
-                    <img 
-                      src={item.images[0]} 
-                      alt={item.title} 
-                      className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105" 
+                    <Thumb
+                      src={item.images[0]}
+                      alt={item.title}
+                      eager={index === 0}
+                      className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                     />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center opacity-40">
@@ -216,14 +277,19 @@ export const Gallery: React.FC = () => {
                   {getMediaList(selectedProject)[currentMediaIndex].type === 'video' ? (
                     <video
                       src={getMediaList(selectedProject)[currentMediaIndex].src}
+                      poster={posterFor(getMediaList(selectedProject)[currentMediaIndex].src)}
+                      preload="auto"
                       controls
                       autoPlay
+                      playsInline
                       className="max-w-full max-h-screen md:max-h-[80vh] object-contain rounded-lg md:rounded-3xl shadow-2xl bg-black"
                     />
                   ) : (
                     <img
                       src={getMediaList(selectedProject)[currentMediaIndex].src}
                       alt={selectedProject.title}
+                      decoding="async"
+                      style={{ backgroundImage: `url("${thumbFor(getMediaList(selectedProject)[currentMediaIndex].src)}")`, backgroundSize: 'cover', backgroundPosition: 'center' }}
                       className="max-w-full max-h-screen md:max-h-[80vh] object-contain rounded-lg md:rounded-3xl shadow-2xl"
                     />
                   )}

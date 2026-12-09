@@ -15,6 +15,12 @@ export interface Website {
   url: string;
   image?: string;
   techStack?: string[];
+  /** Public source code, shown as a second link. */
+  repo?: string;
+  /** Award or headline metric, shown as a badge above the title. */
+  highlight?: string;
+  /** False when the site refuses to load inside an iframe (X-Frame-Options / frame-ancestors). */
+  embeddable?: boolean;
 }
 
 export enum Page {
