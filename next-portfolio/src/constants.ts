@@ -53,7 +53,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     {
         id: 'mit-2025',
         title: 'MIT Energy & Climate Hack',
-        description: 'Received a formal invitation to participate in MIT’s 2025 hackathon. Participation deferred—a scheduling conflict between two versions of the future.',
+        description: 'Received a formal invitation to participate in MIT’s 2025 hackathon. Participation deferred: a scheduling conflict between two versions of the future.',
         date: '14–15 NOVEMBER 2025',
         category: 'RECOGNITION',
         images: [
@@ -84,7 +84,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     {
         id: 'ieee-day-2025',
         title: 'IEEE Day: Triple Threat',
-        description: 'Hosted the event, then—without prior intent—joined a Treasure Hunt moments after stepping off stage and secured first place by decoding the riddles in record time. The day concluded with a third-place finish in the Interdepartmental Quiz. A sequence that moved from moderation to improvisation to competition, all within a single afternoon.',
+        description: 'Hosted the event, then, without prior intent, joined a Treasure Hunt moments after stepping off stage and secured first place by decoding the riddles in record time. The day concluded with a third-place finish in the Interdepartmental Quiz. A sequence that moved from moderation to improvisation to competition, all within a single afternoon.',
         date: '16 OCTOBER 2025',
         category: 'LEADERSHIP',
         images: [
@@ -154,7 +154,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     {
         id: 'shu-chatbot',
         title: 'Salim Habib AI Infrastructure',
-        description: 'I built an AI chatbot for Salim Habib University to help students navigate everything from admissions to scholarships. I designed it to anticipate user behavior, provide smooth responses, and make university information genuinely accessible. It was a hands-on lesson in conversation design, testing, and applied AI—but the VC turned it down, calling it “impractical.” Meanwhile, the university rolled out a chatbot that is basically the same thing I built… just slower.',
+        description: 'I built an AI chatbot for Salim Habib University to help students navigate everything from admissions to scholarships. I designed it to anticipate user behavior, provide smooth responses, and make university information genuinely accessible. It was a hands-on lesson in conversation design, testing, and applied AI, but the VC turned it down, calling it “impractical.” Meanwhile, the university rolled out a chatbot that is basically the same thing I built… just slower.',
         date: '2 JANUARY 2025',
         category: 'INTELLIGENCE',
         images: [

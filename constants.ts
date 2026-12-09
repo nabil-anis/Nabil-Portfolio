@@ -67,7 +67,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'mit-2025',
     title: 'MIT Energy & Climate Hack',
-    description: 'Received a formal invitation to participate in MIT’s 2025 hackathon. Participation deferred—a scheduling conflict between two versions of the future.',
+    description: 'Received a formal invitation to participate in MIT’s 2025 hackathon. Participation deferred: a scheduling conflict between two versions of the future.',
     date: '14–15 NOVEMBER 2025',
     category: 'RECOGNITION',
     images: [
@@ -98,7 +98,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'ieee-day-2025',
     title: 'IEEE Day: Triple Threat',
-    description: 'Hosted the event, then—without prior intent—joined a Treasure Hunt moments after stepping off stage and secured first place by decoding the riddles in record time. The day concluded with a third-place finish in the Interdepartmental Quiz. A sequence that moved from moderation to improvisation to competition, all within a single afternoon.',
+    description: 'Hosted the event, then, without prior intent, joined a Treasure Hunt moments after stepping off stage and secured first place by decoding the riddles in record time. The day concluded with a third-place finish in the Interdepartmental Quiz. A sequence that moved from moderation to improvisation to competition, all within a single afternoon.',
     date: '16 OCTOBER 2025',
     category: 'LEADERSHIP',
     images: [
@@ -168,7 +168,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'shu-chatbot',
     title: 'Salim Habib AI Infrastructure',
-    description: 'I built an AI chatbot for Salim Habib University to help students navigate everything from admissions to scholarships. I designed it to anticipate user behavior, provide smooth responses, and make university information genuinely accessible. It was a hands-on lesson in conversation design, testing, and applied AI—but the VC turned it down, calling it “impractical.” Meanwhile, the university rolled out a chatbot that is basically the same thing I built… just slower.',
+    description: 'I built an AI chatbot for Salim Habib University to help students navigate everything from admissions to scholarships. I designed it to anticipate user behavior, provide smooth responses, and make university information genuinely accessible. It was a hands-on lesson in conversation design, testing, and applied AI, but the VC turned it down, calling it “impractical.” Meanwhile, the university rolled out a chatbot that is basically the same thing I built… just slower.',
     date: '2 JANUARY 2025',
     category: 'INTELLIGENCE',
     images: [
@@ -194,7 +194,7 @@ export const WEBSITES: Website[] = [
     id: 'medivox-ai',
     name: 'MediVox AI',
     highlight: '97% of dangerous interactions caught',
-    description: 'A pharmacist in your pocket, built for Pakistan. Ask about your medicines out loud in Urdu or English and Noor, a real-time voice pharmacist on Gemini Live, answers in about a second. Brand names are resolved to ingredients, every pair is graded Mild, Moderate or Severe, and each claim quotes the official FDA label, verified word for word on the server. An on-device interaction engine checks 98 medicines, foods and herbs in about 0.3 ms and shows the organs at risk on a 3D anatomy model. Benchmarked on 42 reference cases (BNF, Stockley’s, CredibleMeds): 97% sensitivity, Cohen’s κ = 0.85, backed by 172 automated tests.',
+    description: 'A voice pharmacist for Pakistan. Ask about your medicines in Urdu or English and get an answer in about a second, with every drug interaction graded and backed by the official FDA label.',
     url: 'https://medivox-ai-nine.vercel.app/',
     repo: 'https://github.com/nabil-anis/medivox-ai',
     image: '/projects/medivox.webp',
@@ -205,7 +205,7 @@ export const WEBSITES: Website[] = [
     id: 'riskbyte',
     name: 'Riskbyte',
     highlight: 'Agentic Security Operations Center',
-    description: 'A mini Security Operations Center with an AI analyst in the loop. Telemetry is ingested and normalised, Sigma-style rules detect threats, alerts are correlated into cases and enriched with threat intelligence, and an AI agent (Gemini, or a local LLM through Ollama) triages each one with redacted evidence. Every containment action waits for human approval and is written to a SHA-256 hash-chained audit ledger that exposes tampering. Ships as a browser demo with 11 attack simulations and as a self-hosted Python agent with Docker, signed licences and 32 tests.',
+    description: 'A mini Security Operations Center where an AI agent detects, investigates and triages threats, but every response waits for a human analyst\'s approval and is logged in a tamper-proof audit trail.',
     url: 'https://riskbyte-soc.vercel.app/',
     repo: 'https://github.com/nabil-anis/riskbyte',
     techStack: ['AI', 'Cybersecurity', 'Python', 'React', 'LLM Agents']
@@ -214,7 +214,7 @@ export const WEBSITES: Website[] = [
     id: 'tableflow',
     name: 'TableFlow',
     highlight: 'Multi-tenant SaaS',
-    description: 'White-label QR dining for restaurants and cafés. Guests scan the code on their table, order together from their own phones, track their order, call a waiter, split the bill and pay with Cash, Card, Raast, JazzCash or Easypaisa. Staff run the floor from a tablet, the kitchen works from a live ticket display, and owners manage the menu, tables, branding and sales. One deployment serves many restaurants, each fully isolated, on Postgres with 125 API checks and an installable, offline-ready menu.',
+    description: 'White-label QR dining for restaurants. Guests order together from their phones and split the bill, while staff, kitchen and owner each get their own live screen.',
     url: 'https://tableflow-roan.vercel.app/',
     embeddable: false,
     diagram: 'tableflow',
@@ -224,7 +224,7 @@ export const WEBSITES: Website[] = [
     id: 'taeed-ai',
     name: 'Ta’eed',
     highlight: '2nd Position · AI Symposium Sindh',
-    description: 'A bilingual AI health companion in English and Urdu, built with a pharmacist for low-literacy users in Pakistan. It explains blood pressure and heart rate readings, reads photographed lab reports and flags anything out of range, compares medicines with cheaper equivalents that share the same active ingredient, screens symptoms by urgency, and offers a real-time voice assistant on Gemini Live. Full right-to-left Urdu layout, light and dark mode, and a ⌘K command palette.',
+    description: 'A bilingual English and Urdu AI health companion that explains vitals and lab reports, finds cheaper medicine alternatives and talks to you by voice.',
     url: 'https://taeeed.vercel.app/',
     techStack: ['AI', 'React', 'Gemini', 'Healthcare', 'Urdu']
   },
@@ -232,7 +232,7 @@ export const WEBSITES: Website[] = [
     id: 'psl-sign-recognition',
     name: 'PSL Sign Recognition',
     highlight: '85.5% accuracy on unseen signers',
-    description: 'A machine learning study on recognising ten Urdu letters of Pakistan Sign Language: Google Teachable Machine against a fine-tuned MobileNetV2, tested on people neither model had seen during training. Both models were converted to TensorFlow.js, verified to match the Python predictions on all 124 test images, and run live in the browser on the visitor’s own device. Works fully offline once loaded.',
+    description: 'Recognises ten Urdu letters of Pakistan Sign Language, comparing Teachable Machine with a fine-tuned MobileNetV2 on signers neither model had seen. Both models run live in your browser.',
     url: 'https://psl-sign-recognition.vercel.app/',
     repo: 'https://github.com/nabil-anis/psl-sign-recognition',
     techStack: ['Machine Learning', 'TensorFlow.js', 'MobileNetV2', 'Computer Vision']
@@ -241,7 +241,7 @@ export const WEBSITES: Website[] = [
     id: 'dosely',
     name: 'Dosely',
     highlight: 'CS × Pharmacy · Salim Habib University',
-    description: 'A medicine timer for iPhone, Android and desktop. Photograph or type a prescription and Dosely reads it on the device with OCR, so the photo is never uploaded. Its parser understands how prescriptions are written in Pakistan, from 1+0+1 and BD/TDS to “khane ke baad”. It counts down to every dose with a 3D capsule timer, reminds you to eat first, sends push reminders even when the app is closed, and adds every dose to Apple, Google or Outlook calendars.',
+    description: 'A medicine timer that reads your prescription on the phone, counts down to every dose, reminds you to eat first and adds every dose to your calendar.',
     url: 'https://dosely-psi.vercel.app/',
     image: '/projects/dosely.webp',
     techStack: ['PWA', 'OCR', 'Web Push', 'Healthcare']
@@ -250,7 +250,7 @@ export const WEBSITES: Website[] = [
     id: 'compiler-optimization-lab',
     name: 'Compiler Optimization Lab',
     highlight: 'Compiler Construction Research',
-    description: 'An AI-guided compiler experiment. Instead of running 120+ LLVM passes blindly at -O2, an AI model reads the program’s LLVM IR, diagnoses the real bottlenecks and picks 5 to 7 passes from a safe allowlist. A side-by-side race against Clang -O2 on matrix multiply, N-body, FFT, sieve and quicksort shows 35–50% less optimisation time, with both binaries run and hash-compared to prove identical output.',
+    description: 'An AI reads a program\'s LLVM IR and picks only the 5 to 7 compiler passes that matter, cutting optimisation time by 35 to 50% with identical output.',
     url: 'https://optimize-ai-liart.vercel.app/',
     repo: 'https://github.com/nabil-anis/optimize-ai',
     techStack: ['AI', 'LLVM', 'Clang', 'Compilers', 'React']
@@ -260,6 +260,7 @@ export const WEBSITES: Website[] = [
     name: 'HeartGrade',
     description: 'AI-powered healthcare platform designed to assess cardiovascular risk, explain heart health predictions using machine learning, and help users take proactive steps toward early prevention and better health decisions.',
     url: 'https://heart-grade.vercel.app/',
+    repo: 'https://github.com/nabil-anis/HeartGrade',
     techStack: ['AI', 'Healthcare', 'Machine Learning']
   },
   {
@@ -272,7 +273,7 @@ export const WEBSITES: Website[] = [
   {
     id: 'metricbench',
     name: 'MetricBench',
-    description: 'An interactive machine learning workbench for k-nearest neighbours. Upload your own dataset or plot points by hand, then compare 12+ distance formulas, including Euclidean, Manhattan, Minkowski, Chebyshev, Cosine and Canberra, across k = 3, 5 and 7 to see which combination is most accurate and why.',
+    description: 'A k-nearest-neighbours workbench: upload your own data and compare 12+ distance formulas across k = 3, 5 and 7 to see which is most accurate.',
     url: 'https://distance-match.vercel.app/',
     repo: 'https://github.com/nabil-anis/Distance-Match',
     techStack: ['Machine Learning', 'KNN', 'Data Viz', 'React']
@@ -280,7 +281,7 @@ export const WEBSITES: Website[] = [
   {
     id: 'securepass',
     name: 'SecurePass',
-    description: 'A password security command centre. It measures password entropy, estimates how long an attacker would need to crack it, and visualises five coordinated defence agents responding to threats in real time around a 3D defence core.',
+    description: 'A password security dashboard that measures strength, estimates how long a password would take to crack, and shows five defence agents reacting in real time.',
     url: 'https://securepass-murex-zeta.vercel.app/',
     repo: 'https://github.com/nabil-anis/Securepass',
     techStack: ['Cybersecurity', 'React', 'Data Viz']
@@ -290,6 +291,7 @@ export const WEBSITES: Website[] = [
     name: 'JobG',
     description: 'A precision proposal engine built to solve the exhaustion of manual bidding. It features locked system instructions and a trained example library for consistent, high-leverage proposal generation.',
     url: 'https://job-g.vercel.app/',
+    repo: 'https://github.com/nabil-anis/proposal-generator',
     techStack: ['AI', 'Automation', 'Productivity', 'Next.js']
   },
   {
@@ -297,6 +299,7 @@ export const WEBSITES: Website[] = [
     name: 'Content Engine',
     description: 'An automated SEO-driven content generator for corporates and business owners. It abstracts the complexity of keyword research and copywriting, transforming simple business inputs into high-ranking blog infrastructure for automation.',
     url: 'https://content-engine-by-nbl.vercel.app/',
+    repo: 'https://github.com/nabil-anis/Content-Engine',
     techStack: ['AI', 'SEO', 'Automation', 'Content']
   },
   {
@@ -304,6 +307,7 @@ export const WEBSITES: Website[] = [
     name: 'Ask SHU',
     description: 'A precision replica of Salim Habib University’s web presence featuring a live, interactive AI chatbot responding to real-time student queries.',
     url: 'https://askshu-by-nbl.vercel.app/',
+    repo: 'https://github.com/nabil-anis/AskSHU',
     techStack: ['Next.js', 'LLM', 'Tailwind']
   },
   {
@@ -311,6 +315,7 @@ export const WEBSITES: Website[] = [
     name: 'Bhook Busters',
     description: 'A dedicated lunchbox system for university campuses, enabling seamless menu updates and real-time order management.',
     url: 'https://bhook-busters.vercel.app/',
+    repo: 'https://github.com/nabil-anis/Bhook-Busters',
     techStack: ['React', 'Management', 'Firebase']
   },
   {
@@ -318,6 +323,7 @@ export const WEBSITES: Website[] = [
     name: 'Study Buddy',
     description: 'A limitless productivity suite designed specifically for students who refuse to accept academic boundaries.',
     url: 'https://study-buddy-by-nbl.vercel.app/',
+    repo: 'https://github.com/nabil-anis/study_buddy',
     techStack: ['Productivity', 'React', 'UI/UX']
   },
   {
@@ -325,6 +331,7 @@ export const WEBSITES: Website[] = [
     name: 'Focus Flow',
     description: 'A digital sanctuary engineered for deep work, minimizing cognitive load through minimalist interface design.',
     url: 'https://focus-flow-by-nbl.vercel.app/',
+    repo: 'https://github.com/nabil-anis/FocusFlow',
     techStack: ['Efficiency', 'React', 'Framer']
   },
   {
@@ -332,6 +339,7 @@ export const WEBSITES: Website[] = [
     name: 'Mayfa Couture',
     description: 'A sophisticated digital storefront for a premium fashion house, focusing on high-end visual storytelling.',
     url: 'https://mayfa-couture.vercel.app/',
+    repo: 'https://github.com/nabil-anis/Mayfa-Couture',
     techStack: ['E-commerce', 'Aesthetics', 'Tailwind']
   },
   {
@@ -339,6 +347,7 @@ export const WEBSITES: Website[] = [
     name: 'Dr. Classroom',
     description: 'A specialized educational hub designed to bridge the gap between instructors and their digital classrooms.',
     url: 'https://dr-classroom.vercel.app/',
+    repo: 'https://github.com/nabil-anis/dr.classroom',
     techStack: ['Education', 'CMS', 'React']
   },
   {
@@ -346,6 +355,7 @@ export const WEBSITES: Website[] = [
     name: 'ArtsyCrafsy',
     description: 'An elegant portfolio system crafted for artists to showcase their work without technical friction.',
     url: 'https://artfsycraftfsy.vercel.app/',
+    repo: 'https://github.com/nabil-anis/artfsycraftfsy.com',
     techStack: ['Portfolio', 'Design', 'Minimalism']
   },
   {
@@ -353,6 +363,7 @@ export const WEBSITES: Website[] = [
     name: 'Dream Rizq',
     description: 'A digital platform dedicated to Islamic mindfulness and spiritual financial alignment.',
     url: 'https://dream-rizq.vercel.app/',
+    repo: 'https://github.com/nabil-anis/Dream-Rizq',
     techStack: ['Islamic', 'Community', 'Tailwind']
   },
   {
@@ -360,6 +371,7 @@ export const WEBSITES: Website[] = [
     name: 'Mind Reader',
     description: 'A theatrical technical subversion designed to challenge user expectations (and perform a little trolling).',
     url: 'https://mindreaderbynbl.vercel.app/',
+    repo: 'https://github.com/nabil-anis/mindreaderbynbl',
     techStack: ['Experimental', 'Satire', 'JS']
   },
   {
@@ -367,6 +379,7 @@ export const WEBSITES: Website[] = [
     name: 'The Calculator',
     description: 'A playful exploration of interface subversion. Not your standard arithmetic tool.',
     url: 'https://calculatorbynbl.vercel.app/',
+    repo: 'https://github.com/nabil-anis/calculatorbynbl',
     techStack: ['Experimental', 'Satire', 'React']
   },
   {
@@ -374,6 +387,7 @@ export const WEBSITES: Website[] = [
     name: '2024 Archive',
     description: 'A retrospective look at previous design iterations and technical milestones from early 2024.',
     url: 'https://portfolio24-by-nbl.vercel.app/',
+    repo: 'https://github.com/nabil-anis/my-portfolio',
     techStack: ['Archive', 'History', 'React']
   }
 ];

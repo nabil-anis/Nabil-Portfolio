@@ -130,7 +130,7 @@ export const Hero: React.FC = () => {
                         </p>
                         <div className="mt-4 h-[1px] w-full bg-white/20" />
                         <p className="mt-4 text-[9px] md:text-[10px] uppercase tracking-widest font-black opacity-60">
-                            — The Builder
+                            The Builder
                         </p>
                     </motion.div>
                 )}

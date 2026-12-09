@@ -33,7 +33,7 @@ export const About: React.FC = () => {
                                     I don't believe in "good enough." Every flow, every system, and every elegant shortcut is an opportunity to prove that technology can be as refined as a physical object.
                                 </p>
                                 <p>
-                                    My time at Salim Habib University is spent refining this philosophy—transforming complex academic rigour into visible, usable infrastructure.
+                                    My time at Salim Habib University is spent refining this philosophy, transforming complex academic rigour into visible, usable infrastructure.
                                 </p>
                             </div>
                         </div>

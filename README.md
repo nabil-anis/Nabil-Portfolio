@@ -1,7 +1,7 @@
 
 # Nabil | Engineer. Builder. Designer.
 
-A premium, Apple-inspired portfolio built for Nabil—a Computer Scientist with an instinct for design and a discipline for building high-leverage systems.
+A premium, Apple-inspired portfolio built for Nabil, a Computer Scientist with an instinct for design and a discipline for building high-leverage systems.
 
 ## 🏗️ The Philosophy
 > "A builder, not a spectator. A mind wired for systems, flows, and elegant shortcuts."
