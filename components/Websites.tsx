@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { WEBSITES } from '../constants';
+import { TableFlowDiagram } from './TableFlowDiagram';
 
 type Viewport = 'desktop' | 'mobile';
 
@@ -204,7 +205,7 @@ const WebsiteCard: React.FC<{ site: typeof WEBSITES[0] }> = ({ site }) => {
                 </div>
               </div>
 
-              <div className={`relative bg-apple-gray-50 dark:bg-zinc-950 overflow-hidden transition-all duration-700 ${viewport === 'mobile' ? 'aspect-[9/19.5] min-h-[680px]' : 'aspect-[16/10]'}`}>
+              <div className={`relative bg-apple-gray-50 dark:bg-zinc-950 overflow-hidden transition-all duration-700 ${site.diagram ? '' : viewport === 'mobile' ? 'aspect-[9/19.5] min-h-[680px]' : 'aspect-[16/10]'}`}>
                 <div className="absolute inset-0 z-0 opacity-[0.05] dark:opacity-[0.1]" style={{ backgroundImage: 'linear-gradient(#0066cc 1px, transparent 1px), linear-gradient(90deg, #0066cc 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
                 
                 {isActive && !isLoaded && (
@@ -216,7 +217,11 @@ const WebsiteCard: React.FC<{ site: typeof WEBSITES[0] }> = ({ site }) => {
                   />
                 )}
 
-                {site.embeddable === false ? (
+                {site.diagram === 'tableflow' ? (
+                  <div className="relative z-20">
+                    <TableFlowDiagram />
+                  </div>
+                ) : site.embeddable === false ? (
                   <a
                     href={site.url}
                     target="_blank"
@@ -279,11 +284,11 @@ const WebsiteCard: React.FC<{ site: typeof WEBSITES[0] }> = ({ site }) => {
                   </>
                 )}
                 
-                <div className="absolute bottom-4 right-4 z-30 pointer-events-none">
+                {!site.diagram && <div className="absolute bottom-4 right-4 z-30 pointer-events-none">
                    <div className="px-2 py-1 rounded bg-black/10 dark:bg-white/5 backdrop-blur-sm text-gray-400 dark:text-zinc-500 text-[6px] md:text-[7px] font-black uppercase tracking-[0.2em] border border-black/5 dark:border-white/5">
                       {metadata.class}
                    </div>
-                </div>
+                </div>}
 
                 <div className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.08] opacity-50 z-40" />
               </div>

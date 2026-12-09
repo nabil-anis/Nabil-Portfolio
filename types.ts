@@ -21,6 +21,8 @@ export interface Website {
   highlight?: string;
   /** False when the site refuses to load inside an iframe (X-Frame-Options / frame-ancestors). */
   embeddable?: boolean;
+  /** Show an animated system diagram in the preview window instead of the site. */
+  diagram?: 'tableflow';
 }
 
 export enum Page {

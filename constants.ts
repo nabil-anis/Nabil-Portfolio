@@ -217,6 +217,7 @@ export const WEBSITES: Website[] = [
     description: 'White-label QR dining for restaurants and cafés. Guests scan the code on their table, order together from their own phones, track their order, call a waiter, split the bill and pay with Cash, Card, Raast, JazzCash or Easypaisa. Staff run the floor from a tablet, the kitchen works from a live ticket display, and owners manage the menu, tables, branding and sales. One deployment serves many restaurants, each fully isolated, on Postgres with 125 API checks and an installable, offline-ready menu.',
     url: 'https://tableflow-roan.vercel.app/',
     embeddable: false,
+    diagram: 'tableflow',
     techStack: ['React', 'PostgreSQL', 'Drizzle', 'PWA', 'SaaS']
   },
   {
